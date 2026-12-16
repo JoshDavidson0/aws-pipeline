@@ -9,3 +9,9 @@ variable "project_name" {
   type        = string
   default     = "image-pipeline"
 }
+
+variable "daily_upload_limit" {
+  description = "Maximum number of uploads allowed per UTC day"
+  type        = number
+  default     = 50
+}

@@ -17,8 +17,8 @@ resource "aws_s3_bucket_cors_configuration" "uploads" {
   bucket = aws_s3_bucket.uploads.id
 
   cors_rule {
-    allowed_headers = ["Content-Type"]
-    allowed_methods = ["PUT", "GET"]
+    allowed_headers = ["*"]
+    allowed_methods = ["POST", "PUT", "GET"]
     allowed_origins = ["*"]
     max_age_seconds = 3000
   }

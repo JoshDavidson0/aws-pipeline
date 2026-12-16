@@ -190,15 +190,18 @@
           const err = await urlRes.json().catch(() => ({}));
           throw new Error(err.error || "Could not create upload URL.");
         }
-        const { upload_id, upload_url } = await urlRes.json();
+        const { upload_id, upload_url, fields } = await urlRes.json();
 
         setStatus("2/3 Uploading directly to S3...");
-        const putRes = await fetch(upload_url, {
-          method: "PUT",
-          headers: { "Content-Type": file.type },
-          body: file,
+        const formData = new FormData();
+        Object.entries(fields).forEach(([k, v]) => formData.append(k, v));
+        formData.append("file", file);
+
+        const postRes = await fetch(upload_url, {
+          method: "POST",
+          body: formData,
         });
-        if (!putRes.ok) throw new Error("Upload to S3 failed.");
+        if (!postRes.ok) throw new Error("Upload to S3 failed.");
 
         setStatus("3/3 Analyzing image with AWS Rekognition...");
         await waitForResult(upload_id);

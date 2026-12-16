@@ -125,7 +125,7 @@ resource "aws_iam_role_policy" "api" {
       },
       {
         Effect   = "Allow"
-        Action   = ["dynamodb:GetItem", "dynamodb:Scan"]
+        Action   = ["dynamodb:GetItem", "dynamodb:Scan", "dynamodb:UpdateItem"]
         Resource = aws_dynamodb_table.uploads.arn
       }
     ]
@@ -143,8 +143,9 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = {
-      BUCKET_NAME = aws_s3_bucket.uploads.bucket
-      TABLE_NAME  = aws_dynamodb_table.uploads.name
+      BUCKET_NAME        = aws_s3_bucket.uploads.bucket
+      TABLE_NAME         = aws_dynamodb_table.uploads.name
+      DAILY_UPLOAD_LIMIT = tostring(var.daily_upload_limit)
     }
   }
 }

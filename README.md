@@ -10,7 +10,7 @@ Browser ──▶ CloudFront (HTTPS CDN)
               └── /upload-url,
                   /uploads*         ──▶ API Gateway (HTTP API) ──▶ Lambda (api)
                                                                        │
-Browser / CLI ──▶ S3 (private uploads bucket, presigned PUT)           │
+Browser / CLI ──▶ S3 (private uploads bucket, presigned POST ≤ 5 MB)   │
                     │  S3 ObjectCreated event                          │
                     ▼                                                  │
            Lambda (process_image) ──▶ AWS Rekognition (DetectLabels)   │
@@ -20,7 +20,8 @@ Browser / CLI ──▶ S3 (private uploads bucket, presigned PUT)           │
 ```
 
 - **Zero idle cost**: CloudFront, S3, Lambda, HTTP API Gateway, and pay-per-request DynamoDB — no EC2, RDS, VPC, or Docker.
-- **Private S3 buckets**: Frontend bucket is accessible only via CloudFront Origin Access Control (OAC); uploads bucket is private and uses short-lived presigned URLs.
+- **Private S3 buckets**: Frontend bucket is accessible only via CloudFront Origin Access Control (OAC); uploads bucket is private and enforces a 5 MB max upload size server-side via presigned POST policies.
+- **Built-in cost guardrails**: Atomic DynamoDB daily upload cap (default 50/day), API Gateway throttling (`5 req/s`), and 7-day S3 object expiration.
 - **Zero Python dependencies**: Uses only `boto3` (built into the AWS Lambda runtime).
 - **Clean teardown**: `terraform destroy` removes everything (including uploaded S3 objects).
 
