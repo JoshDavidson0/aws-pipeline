@@ -80,5 +80,3 @@ terraform destroy
 ```
 
 ---
-
-*Note: The original EC2/RDS/Docker/FastAPI version of this project is preserved on the `v1-legacy` branch.*
