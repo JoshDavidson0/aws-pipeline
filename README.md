@@ -46,37 +46,36 @@ Browser / CLI ──▶ S3 (private uploads bucket, presigned POST ≤ 5 MB)   �
 
 ## Quick Start
 
+### Option 1: Try the Live App
+Open **[https://dj5zxrim5s0rt.cloudfront.net](https://dj5zxrim5s0rt.cloudfront.net)** in your browser, choose any JPEG or PNG (up to 5 MB), and click **Upload & Analyze** — no setup or AWS account required.
+
+### Option 2: Deploy Your Own Copy with Terraform
+
 **Prerequisites:** AWS account, [AWS CLI](https://aws.amazon.com/cli/) (`aws configure`), and [Terraform](https://developer.hashicorp.com/terraform) (`>= 1.5`).
 
-### 1. Deploy
-```bash
-cd terraform
-terraform init
-terraform apply
-```
+1. **Deploy**
+   ```bash
+   cd terraform
+   terraform init
+   terraform apply
+   ```
+   Terraform outputs your own public CloudFront `app_url` *(initial CloudFront creation takes ~3–5 minutes)*.
 
-Terraform outputs the public CloudFront `app_url`:
-```text
-app_url = "https://<distribution>.cloudfront.net"
-```
+2. **Use It**
+   - **Web UI:** Open `app_url` in any browser, choose a JPEG or PNG, and click **Upload & Analyze**.
+   - **CLI upload (optional):**
+     ```bash
+     aws s3 cp /path/to/photo.jpg s3://<s3_bucket_name>/photo.jpg
+     ```
+   - **JSON API endpoints (via CloudFront or API Gateway):**
+     - `GET /uploads` — list recent analyzed images and labels
+     - `GET /uploads/{id}` — get a single image's labels
+     - `POST /upload-url` — generate a presigned S3 upload POST policy
 
-*(Note: CloudFront takes ~3–5 minutes on initial creation.)*
-
-### 2. Use It
-- **Web UI:** Open `app_url` in any browser, choose a JPEG or PNG, and click **Upload & Analyze**.
-- **CLI upload (optional):**
-  ```bash
-  aws s3 cp /path/to/photo.jpg s3://<s3_bucket_name>/photo.jpg
-  ```
-- **JSON API endpoints (via CloudFront or API Gateway):**
-  - `GET /uploads` — list recent analyzed images and labels
-  - `GET /uploads/{id}` — get a single image's labels
-  - `POST /upload-url` — generate a presigned S3 upload URL
-
-### 3. Tear Down
-```bash
-cd terraform
-terraform destroy
-```
+3. **Tear Down**
+   ```bash
+   cd terraform
+   terraform destroy
+   ```
 
 ---
