@@ -14,7 +14,6 @@ resource "aws_apigatewayv2_integration" "api" {
 
 resource "aws_apigatewayv2_route" "routes" {
   for_each = toset([
-    "GET /",
     "POST /upload-url",
     "GET /uploads",
     "GET /uploads/{id}",

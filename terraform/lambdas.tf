@@ -92,22 +92,13 @@ resource "aws_s3_bucket_notification" "uploads" {
 }
 
 # =====================================================================
-# 2. Public API + Web UI Lambda
+# 2. Public API Lambda
 # =====================================================================
 
 data "archive_file" "api" {
   type        = "zip"
+  source_file = "${path.module}/../lambda/api.py"
   output_path = "${path.module}/api.zip"
-
-  source {
-    content  = file("${path.module}/../lambda/api.py")
-    filename = "api.py"
-  }
-
-  source {
-    content  = file("${path.module}/../lambda/index.html")
-    filename = "index.html"
-  }
 }
 
 resource "aws_iam_role" "api" {

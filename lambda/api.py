@@ -1,5 +1,5 @@
-"""HTTP API Lambda serving the web UI, presigned S3 upload URLs,
-and Rekognition results stored in DynamoDB.
+"""HTTP API Lambda serving presigned S3 upload URLs and Rekognition results
+stored in DynamoDB.
 """
 
 from decimal import Decimal
@@ -15,8 +15,6 @@ s3 = boto3.client("s3")
 dynamodb = boto3.resource("dynamodb")
 table = dynamodb.Table(os.environ["TABLE_NAME"])
 BUCKET_NAME = os.environ["BUCKET_NAME"]
-
-INDEX_HTML = (Path(__file__).parent / "index.html").read_text(encoding="utf-8")
 
 ALLOWED_TYPES = {
     "image/jpeg": ".jpg",
@@ -111,13 +109,6 @@ def handle_get_upload(upload_id: str) -> dict:
 def lambda_handler(event, context):
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
     path = event.get("rawPath", "/")
-
-    if method == "GET" and path == "/":
-        return {
-            "statusCode": 200,
-            "headers": {"Content-Type": "text/html; charset=utf-8"},
-            "body": INDEX_HTML,
-        }
 
     if method == "POST" and path == "/upload-url":
         return handle_create_upload_url(event)

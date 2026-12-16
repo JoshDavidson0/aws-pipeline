@@ -3,8 +3,8 @@
 terraform.tfvars
 **/.terraform/
 *.tfstate
-*.tfstate.backup
-*.tfstate.*.backup
+*.tfstate.*
+.terraform.tfstate.lock.info
 .terraform.lock.hcl
 *.zip
 __pycache__/
